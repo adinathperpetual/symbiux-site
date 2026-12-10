@@ -8,54 +8,84 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   /* ---------------- Services data ---------------- */
+  // group: "digital" (Digital & Creative) or "ops" (Data & Operations). icon: inner SVG of a 24x24 stroke icon.
   var SERVICES = [
-    { id: "data", kicker: "Connected & organised", title: "Spreadsheet & Data Cleanup",
-      text: "Bring scattered files and records together. Reduce duplicate entries and make everyday information easier to find.",
-      items: ["Merge scattered sheets into one clean source", "Remove duplicates and fix inconsistent entries", "Simple structure your team can keep tidy", "Lookups and validation to prevent bad data"],
-      art: '<div class="art"><div class="sheet">' + repeat('<i></i>', 3) + '<i class="hl"></i><i></i><i class="dup"></i>' + repeat('<i></i>', 4) + '<i class="hl"></i>' + repeat('<i></i>', 3) + '<i class="dup"></i><i></i></div></div>' },
-    { id: "mis", kicker: "Less manual reporting", title: "MIS & Routine Reporting",
-      text: "Replace copy-and-paste reports with repeatable reporting workflows for sales, expenses, stock and attendance.",
-      items: ["Daily, weekly and monthly MIS formats", "Automated consolidation from source files", "Consistent formatting every time", "Scheduled report delivery where practical"],
-      art: '<div class="art art-report"><div class="doc"><i></i><i></i><i style="width:70%"></i><div class="mini-bars"><b style="height:40%"></b><b style="height:75%;animation-delay:.2s"></b><b style="height:55%;animation-delay:.4s"></b><b style="height:90%;animation-delay:.6s"></b></div></div><span class="sent">Sent ✓</span></div>' },
-    { id: "dash", kicker: "A clearer daily view", title: "Business Dashboards",
-      text: "See the numbers that matter to your team, with filters to look at a department, period or specific activity.",
-      items: ["KPI views for owners and team leads", "Filters by department, period and activity", "Built on your existing data", "Clear charts, no clutter"],
-      art: '<div class="art art-dash"><div class="screen"><span></span><span></span><span></span><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 C30 45 40 20 70 28 S120 50 140 22 S180 10 200 6" fill="none" stroke="#1f4fd1" stroke-width="2.5"/></svg></div></div>' },
-    { id: "payroll", kicker: "People without paperwork", title: "Attendance & Payroll Workflows",
-      text: "Connect employee records, attendance, leave and payroll inputs so your team spends less time reconciling them.",
-      items: ["Employee master records", "Attendance and leave tracking", "Payroll input sheets that reconcile themselves", "Monthly summaries for HR and accounts"],
-      art: '<div class="art art-people"><div class="col"><div class="row"><span class="av ok"></span><span class="av ok"></span><span class="av"></span><span class="av ok"></span></div><div class="pay"><i></i></div><span class="lbl">Payroll inputs reconciled</span></div></div>' },
-    { id: "stock", kicker: "Fewer stock surprises", title: "Stock & Inventory Tracking",
-      text: "Keep stock entries and movements organised. Spot low-stock items and mismatches before they interrupt daily work.",
-      items: ["Stock in / out registers", "Low-stock alerts and reorder lists", "Record vs. physical count reconciliation", "Movement history by item and location"],
-      art: '<div class="art art-stock"><div class="boxes"><i style="height:70px"></i><i style="height:46px;animation-delay:.3s"></i><i class="low" style="height:20px;animation-delay:.6s"></i><i style="height:58px;animation-delay:.9s"></i></div><span class="flag">Low stock</span></div>' },
-    { id: "booking", kicker: "Less admin. More time.", title: "Bookings & Follow-ups",
-      text: "Keep appointments, availability and customer follow-ups in one organised workflow.",
-      items: ["Booking and availability tracker", "Follow-up reminders and status", "Customer history in one place", "Simple views for front-desk teams"],
-      art: '<div class="art art-book"><div class="cal">' + repeat('<i></i>', 3) + '<i class="on"></i>' + repeat('<i></i>', 5) + '<i class="on"></i>' + repeat('<i></i>', 2) + '<i class="on"></i><i></i></div><span class="remind">Reminder sent</span></div>' },
-    { id: "auto", kicker: "Start with one problem", title: "Small Process Automation",
-      text: "Start with one recurring bottleneck: duplicate data entry, approvals, reminders or a report your team prepares by hand.",
-      items: ["Automate one repetitive task end to end", "Approval and reminder flows", "Connect the tools you already use", "Expand step by step once it works"],
-      art: '<div class="art art-auto"><div class="nodes"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 20 L50 50 M12 80 L50 50 M88 20 L50 50 M88 80 L50 50" stroke="#9fb1e3" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/></svg><span class="node" style="left:0;top:4%">✉</span><span class="node" style="left:0;bottom:4%">▦</span><span class="node" style="right:0;top:4%">✓</span><span class="node" style="right:0;bottom:4%">⏰</span><span class="node core">⚡</span></div></div>' }
+    { group: "digital", title: "Website Design & Development", text: "Fast, responsive business websites and web apps.",
+      items: ["Business websites & landing pages", "Custom web applications", "Mobile-first, SEO-ready builds", "Backend, APIs & integrations"],
+      icon: '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>' },
+    { group: "digital", title: "Mobile App Development", text: "App prototypes, interfaces and builds.",
+      items: ["App concepts & prototypes", "Mobile app UI design", "Development scoped to your needs", "Backend & API integration"],
+      icon: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>' },
+    { group: "digital", title: "AI-Powered Ads & Videos", text: "AI-assisted ads, promos and short-form video.",
+      items: ["Brand & product ad creatives", "Promotional and launch videos", "Multiple variations to test", "Formats for every platform"],
+      icon: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>' },
+    { group: "digital", title: "Content Creation & Video Editing", text: "Reels, Shorts and branded storytelling.",
+      items: ["Professional video editing", "Instagram Reels & YouTube Shorts", "Branded content", "Captions, music & motion text"],
+      icon: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>' },
+    { group: "digital", title: "Social Media Management", text: "Planning, creatives and publishing that grow reach.",
+      items: ["Content calendar & strategy", "Post and story creatives", "Scheduling & publishing", "Monthly analytics review"],
+      icon: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>' },
+    { group: "digital", title: "AI Automation & Workflows", text: "Automate repetitive tasks and connect your tools.",
+      items: ["Repetitive-task automation", "Approval & reminder flows", "API and tool integrations", "AI assistants for daily work"],
+      icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>' },
+    { group: "ops", title: "Spreadsheet & Data Cleanup", text: "Scattered files merged into one clean source.",
+      items: ["Merge scattered sheets", "Remove duplicates & errors", "Validation to keep data clean", "Simple structure your team keeps"],
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>' },
+    { group: "ops", title: "MIS & Reporting", text: "Repeatable reports instead of copy-paste.",
+      items: ["Daily, weekly & monthly MIS", "Auto-consolidated source files", "Consistent formatting", "Scheduled delivery"],
+      icon: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17v-3M12 17v-6M16 17v-2"/>' },
+    { group: "ops", title: "Business Dashboards", text: "The numbers that matter, filterable in one view.",
+      items: ["KPI views for owners & leads", "Filters by team and period", "Built on your existing data", "Clear charts, no clutter"],
+      icon: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>' },
+    { group: "ops", title: "HR, Attendance & Payroll", text: "Attendance, leave and payroll that reconcile.",
+      items: ["Employee master records", "Attendance & leave tracking", "Payroll input sheets", "Monthly HR summaries"],
+      icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M17 11l2 2 3-4"/>' },
+    { group: "ops", title: "Inventory Tracking", text: "Stock movements organised, low stock flagged.",
+      items: ["Stock in / out registers", "Low-stock alerts", "Physical count reconciliation", "Item & location history"],
+      icon: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>' },
+    { group: "ops", title: "Bookings & Follow-ups", text: "Appointments and reminders in one workflow.",
+      items: ["Booking & availability tracker", "Follow-up reminders", "Customer history", "Front-desk friendly views"],
+      icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2 2 4-4"/>' }
   ];
 
-  function repeat(s, n) { var o = ""; for (var i = 0; i < n; i++) o += s; return o; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function serviceCard(s, n) {
+    var id = "svc-more-" + n;
+    return '<div><article class="svc" data-tilt>' +
+      '<div class="svc-top"><span class="svc-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24">' + s.icon + '</svg></span><span class="svc-num">' + ("0" + n).slice(-2) + "</span></div>" +
+      '<div class="svc-body"><h3>' + esc(s.title) + "</h3><p>" + esc(s.text) + "</p>" +
+      '<div class="svc-more" id="' + id + '"><div><ul>' + s.items.map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("") +
+      '</ul><a href="#contact" class="link-arrow" data-pick-service="' + esc(s.title) + '" tabindex="-1">Discuss this service <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>' +
+      '<button type="button" class="svc-toggle" aria-expanded="false" aria-controls="' + id + '"><span data-label>Learn more</span><span class="plus" aria-hidden="true"></span><span class="sr-only"> about ' + esc(s.title) + "</span></button>" +
+      "</div></article></div>";
+  }
 
   function renderServices() {
     var grid = $("[data-services]");
     if (!grid) return;
-    grid.innerHTML = SERVICES.map(function (s, i) {
-      var n = ("0" + (i + 1)).slice(-2);
-      return '<article class="svc reveal" style="--d:' + (i % 3) * 0.08 + 's">' +
-        '<div class="svc-art" aria-hidden="true">' + s.art + '<span class="svc-num">' + n + '</span></div>' +
-        '<div class="svc-body"><span class="svc-kicker">' + esc(s.kicker) + '</span><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
-        '<div class="svc-more" id="svc-more-' + s.id + '"><div><h4>What you get</h4><ul>' +
-        s.items.map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("") +
-        '</ul><a href="#contact" class="link-arrow" data-pick-service="' + esc(s.title) + '" tabindex="-1">Discuss this solution <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>' +
-        '<button type="button" class="svc-toggle" aria-expanded="false" aria-controls="svc-more-' + s.id + '"><span data-label>Learn more</span><span class="plus" aria-hidden="true"></span><span class="sr-only"> about ' + esc(s.title) + '</span></button>' +
-        "</div></article>";
-    }).join("");
+    var tabs = $$("[data-service-tabs] [data-group]");
+
+    function show(group, animate) {
+      grid.innerHTML = SERVICES.map(function (s, i) { return s.group === group ? serviceCard(s, i + 1) : ""; }).join("");
+      $$(":scope > div", grid).forEach(function (el, i) {
+        el.classList.add(animate ? "is-swap" : "reveal");
+        el.style.setProperty("--d", (i % 3) * 0.08 + "s");
+      });
+      tabs.forEach(function (t) { var on = t.getAttribute("data-group") === group; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+      bindTilt(grid);
+      if (!animate) observeReveals($$(".reveal", grid));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { if (t.getAttribute("aria-selected") !== "true") show(t.getAttribute("data-group"), true); });
+      t.addEventListener("keydown", function (e) {
+        var dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!dir) return;
+        var next = tabs[(i + dir + tabs.length) % tabs.length];
+        next.focus(); next.click();
+      });
+    });
+    show("digital", false);
 
     grid.addEventListener("click", function (e) {
       var btn = e.target.closest(".svc-toggle");
@@ -68,14 +98,38 @@
       $(".svc-more .link-arrow", card).tabIndex = open ? 0 : -1;
     });
 
-    // Form <select> options + footer list come from the same data
+    // The form <select> and the footer list come from the same data
     var select = $("[data-service-select]");
     if (select) {
-      SERVICES.forEach(function (s) { select.add(new Option(s.title, s.title)); });
+      [["digital", "Digital & Creative"], ["ops", "Data & Operations"]].forEach(function (g) {
+        var og = document.createElement("optgroup");
+        og.label = g[1];
+        SERVICES.forEach(function (s) { if (s.group === g[0]) og.appendChild(new Option(s.title, s.title)); });
+        select.appendChild(og);
+      });
       select.add(new Option("Not sure yet / multiple", "Not sure yet / multiple"));
     }
     var foot = $("[data-footer-services]");
-    if (foot) foot.innerHTML = SERVICES.slice(0, 6).map(function (s) { return '<li><a href="#services">' + esc(s.title) + "</a></li>"; }).join("");
+    if (foot) foot.innerHTML = SERVICES.filter(function (s, i) { return i % 2 === 0; }).map(function (s) { return '<li><a href="#services">' + esc(s.title) + "</a></li>"; }).join("");
+  }
+
+  /* ---------------- Work filter ---------------- */
+  function initWork() {
+    var items = $$("[data-work] > [data-kind]");
+    var btns = $$("[data-work-filter] [data-filter]");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filter");
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        var n = 0;
+        items.forEach(function (el) {
+          var show = f === "all" || el.getAttribute("data-kind") === f;
+          el.classList.toggle("is-hidden", !show);
+          el.classList.remove("is-swap");
+          if (show) { void el.offsetWidth; el.classList.add("is-in", "is-swap"); el.style.setProperty("--d", (n++ % 3) * 0.08 + "s"); }
+        });
+      });
+    });
   }
 
   /* ---------------- Dashboard preview ---------------- */
@@ -175,28 +229,100 @@
     io.observe(el);
   }
 
-  function initReveal() {
-    var els = $$(".reveal");
-    // stagger siblings that share a parent
+  var revealIO = null;
+  function observeReveals(els) {
     els.forEach(function (el) {
       if (el.style.getPropertyValue("--d")) return;
-      var sibs = $$(":scope > .reveal", el.parentElement);
-      var idx = sibs.indexOf(el);
+      var idx = $$(":scope > .reveal", el.parentElement).indexOf(el);
       if (idx > 0) el.style.setProperty("--d", Math.min(idx * 0.07, 0.42) + "s");
     });
-    if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach(function (el) { el.classList.add("is-in"); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    els.forEach(function (el) { io.observe(el); });
+    if (!revealIO) { els.forEach(function (el) { el.classList.add("is-in"); }); return; }
+    els.forEach(function (el) { revealIO.observe(el); });
+  }
+
+  function initReveal() {
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }
+    observeReveals($$(".reveal"));
 
     $$("[data-count]").forEach(function (el) {
       onceVisible(el, function () { countUp(el, +el.getAttribute("data-count"), "", el.getAttribute("data-suffix") || "", 1200); });
     });
     var steps = $("[data-steps]");
     if (steps) onceVisible(steps, function () { steps.style.setProperty("--line-progress", "1"); });
+  }
+
+  /* ---------------- 3D tilt cards ---------------- */
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function bindTilt(root) {
+    if (!finePointer || reduceMotion) return;
+    $$("[data-tilt]", root).forEach(function (el) {
+      if (el._tilt) return;
+      el._tilt = true;
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.classList.add("is-tilting");
+        el.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * 10).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 12).toFixed(2) + "deg) translateZ(6px)";
+        el.style.setProperty("--gx", x * 100 + "%");
+        el.style.setProperty("--gy", y * 100 + "%");
+      });
+      el.addEventListener("mouseleave", function () { el.classList.remove("is-tilting"); el.style.transform = ""; });
+    });
+  }
+
+  /* ---------------- Custom circle cursor + button fill origin ---------------- */
+  function initCursor() {
+    // Buttons: the circular fill grows from where the pointer entered
+    $$(".btn").forEach(function (b) {
+      b.addEventListener("mouseenter", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.setProperty("--mx", e.clientX - r.left + "px");
+        b.style.setProperty("--my", e.clientY - r.top + "px");
+      });
+    });
+    if (!finePointer || reduceMotion) return;
+    var dot = $(".cursor-dot"), ring = $(".cursor-ring"), label = $(".cursor-label");
+    var mx = -100, my = -100, rx = -100, ry = -100;
+    document.addEventListener("mousemove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+      document.documentElement.classList.add("has-cursor");
+    }, { passive: true });
+    document.addEventListener("mouseleave", function () { document.documentElement.classList.remove("has-cursor"); });
+    document.addEventListener("mousedown", function () { ring.classList.add("is-down"); });
+    document.addEventListener("mouseup", function () { ring.classList.remove("is-down"); });
+    document.addEventListener("mouseover", function (e) {
+      var lbl = e.target.closest("[data-cursor]");
+      var hot = e.target.closest("a, button, summary, label, select, [data-tilt]");
+      ring.classList.toggle("is-label", !!lbl);
+      ring.classList.toggle("is-hover", !lbl && !!hot);
+      label.textContent = lbl ? lbl.getAttribute("data-cursor") : "";
+      dot.classList.toggle("is-hidden-cursor", !!lbl);
+    });
+    (function loop() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------------- Hero 3D scene follows the mouse ---------------- */
+  function initScene() {
+    var hero = $("[data-hero]"), stage = $("[data-scene] .stage");
+    if (!hero || !stage || !finePointer || reduceMotion) return;
+    hero.addEventListener("mousemove", function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      stage.style.setProperty("--ry", (x * 24).toFixed(2) + "deg");
+      stage.style.setProperty("--rx", (-y * 18).toFixed(2) + "deg");
+    });
+    hero.addEventListener("mouseleave", function () { stage.style.setProperty("--ry", "0deg"); stage.style.setProperty("--rx", "0deg"); });
   }
 
   /* ---------------- Header, progress, scroll spy ---------------- */
@@ -320,8 +446,12 @@
 
   /* ---------------- Init ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
-    renderServices();
     initReveal();
+    renderServices();
+    initWork();
+    bindTilt(document);
+    initCursor();
+    initScene();
     initHeader();
     initMenu();
     initDash();
