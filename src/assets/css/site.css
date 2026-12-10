@@ -192,9 +192,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
 .hero-title { font-size: clamp(3rem, 6.6vw, 5.8rem); margin-top: 22px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.hero-stats { display: flex; gap: clamp(20px, 4vw, 44px); margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
-.hero-stats b { font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: 1; }
-.hero-stats small { display: block; margin-top: 6px; font-size: .78rem; color: var(--muted); }
 
 /* 3D scene */
 .hero-visual { position: relative; height: 480px; }
@@ -561,7 +558,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-visual { height: 340px; }
   .scene { transform: scale(.72); }
   .chip-a, .chip-b { left: -10%; } .chip-c, .chip-d { right: -10%; }
-  .hero-stats b { font-size: 2rem; }
   .seg button { padding: 8px 14px; font-size: .82rem; }
   .dash-main { padding: 16px; }
   .kpi b { font-size: 1.15rem; }
@@ -584,8 +580,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .lead { font-size: 1rem; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { width: 100%; }
-  .hero-stats { justify-content: space-between; gap: 12px; }
-  .hero-stats b { font-size: 1.8rem; }
   .hero-visual { height: 300px; margin-top: 8px; }
   .scene { transform: scale(.62); }
   .chip-a, .chip-b { left: -24%; } .chip-c, .chip-d { right: -24%; }
