@@ -446,20 +446,17 @@
 
   /* ---------------- Light / dark theme ---------------- */
   function initTheme() {
+    // Dark is the default; the toggle switches to light and remembers the choice
     var root = document.documentElement, btn = $("[data-theme-toggle]");
-    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    var meta = $("[data-theme-color]");
     function apply(t, save) {
       root.setAttribute("data-theme", t);
       if (btn) btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      if (meta) meta.setAttribute("content", t === "dark" ? "#0b0f1c" : "#f7f7f4");
       if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
     }
-    apply(root.getAttribute("data-theme") || (media.matches ? "dark" : "light"), false);
+    apply(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
     if (btn) btn.addEventListener("click", function () { apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true); });
-    // follow the system setting until the visitor picks a theme themselves
-    media.addEventListener("change", function (e) {
-      var saved; try { saved = localStorage.getItem("theme"); } catch (err) {}
-      if (!saved) apply(e.matches ? "dark" : "light", false);
-    });
   }
 
   /* ---------------- Init ---------------- */
