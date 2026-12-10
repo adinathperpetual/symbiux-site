@@ -444,8 +444,27 @@
     });
   }
 
+  /* ---------------- Light / dark theme ---------------- */
+  function initTheme() {
+    var root = document.documentElement, btn = $("[data-theme-toggle]");
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function apply(t, save) {
+      root.setAttribute("data-theme", t);
+      if (btn) btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
+    }
+    apply(root.getAttribute("data-theme") || (media.matches ? "dark" : "light"), false);
+    if (btn) btn.addEventListener("click", function () { apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true); });
+    // follow the system setting until the visitor picks a theme themselves
+    media.addEventListener("change", function (e) {
+      var saved; try { saved = localStorage.getItem("theme"); } catch (err) {}
+      if (!saved) apply(e.matches ? "dark" : "light", false);
+    });
+  }
+
   /* ---------------- Init ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
+    initTheme();
     initReveal();
     renderServices();
     initWork();
