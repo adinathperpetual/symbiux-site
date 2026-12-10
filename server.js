@@ -22,9 +22,30 @@ const TYPES = {
   ".txt": "text/plain; charset=utf-8",
 };
 
+// Security headers. The script hash allows only the inline theme snippet in
+// index.html's <head>: update it if that snippet changes.
+const SECURITY_HEADERS = {
+  "Content-Security-Policy": [
+    "default-src 'self'",
+    "script-src 'self' 'sha256-YkcUs7pcuSFGfxOgiRtye4e3hwqIhVderqSkf8JHfOo='",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; "),
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+};
+
 function send(res, file, status = 200) {
   const ext = path.extname(file).toLowerCase();
-  const headers = { "Content-Type": TYPES[ext] || "application/octet-stream" };
+  const headers = { ...SECURITY_HEADERS, "Content-Type": TYPES[ext] || "application/octet-stream" };
   // Hashed build assets can be cached forever; HTML must stay fresh.
   headers["Cache-Control"] = file.includes(`${path.sep}assets${path.sep}`)
     ? "public, max-age=31536000, immutable"

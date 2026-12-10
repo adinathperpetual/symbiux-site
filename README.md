@@ -24,8 +24,8 @@ public/
   assets/css/site.css    design tokens, layout, components, animations, responsive rules
   assets/js/site.js      services data, dashboard demo data, reveals, header, menu, form
   assets/fonts/*.woff2   Instrument Serif (display) + Inter (text), OFL, self-hosted
-  logo.jpg, favicon.png, robots.txt
-server.js                static server with caching headers + fallback to index.html
+  favicon.png, robots.txt, site.webmanifest
+server.js                static server with caching + security headers (CSP etc.), fallback to index.html
 build-pages.py           copies public/ to dist/ for GitHub Pages (adds .nojekyll, 404.html)
 ```
 
