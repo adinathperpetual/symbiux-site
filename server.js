@@ -4,7 +4,14 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const ROOT = path.join(__dirname, "public");
+const ROOT = __dirname;
+// The site lives at the repo root (GitHub Pages serves it from there), so only
+// these files and assets/ are public: never server.js, package.json, .git, etc.
+const PUBLIC_FILES = new Set([
+  "/index.html", "/favicon.ico", "/favicon.png", "/apple-touch-icon.png",
+  "/robots.txt", "/site.webmanifest",
+]);
+const isPublic = (p) => p === "/" || PUBLIC_FILES.has(p) || p.startsWith("/assets/");
 const PORT = Number(process.env.PORT) || 8080;
 
 const TYPES = {
@@ -64,10 +71,13 @@ http
       return;
     }
     const file = path.normalize(path.join(ROOT, urlPath));
-    if (!file.startsWith(ROOT)) {
+    if (file !== ROOT && !file.startsWith(ROOT + path.sep)) {
       res.writeHead(403).end("Forbidden");
       return;
     }
+    // Check the resolved path, so "/assets/../server.js" can't slip through
+    const rel = "/" + path.relative(ROOT, file).split(path.sep).join("/");
+    if (!isPublic(rel)) return send(res, path.join(ROOT, "index.html"));
     fs.stat(file, (err, st) => {
       if (!err && st.isFile()) return send(res, file);
       if (!err && st.isDirectory() && fs.existsSync(path.join(file, "index.html")))
