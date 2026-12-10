@@ -3,6 +3,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 
 const ROOT = __dirname;
 // The site lives at the repo root (GitHub Pages serves it from there), so only
@@ -29,12 +30,16 @@ const TYPES = {
   ".txt": "text/plain; charset=utf-8",
 };
 
-// Security headers. The script hash allows only the inline theme snippet in
-// index.html's <head>: update it if that snippet changes.
+// CSP hashes for index.html's inline scripts (the theme snippet), computed at
+// startup so they always match the built page.
+const inlineScriptHashes = [...fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
+  .matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .map((m) => `'sha256-${crypto.createHash("sha256").update(m[1]).digest("base64")}'`);
+
 const SECURITY_HEADERS = {
   "Content-Security-Policy": [
     "default-src 'self'",
-    "script-src 'self' 'sha256-YkcUs7pcuSFGfxOgiRtye4e3hwqIhVderqSkf8JHfOo='",
+    ["script-src 'self'", ...inlineScriptHashes].join(" "),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
