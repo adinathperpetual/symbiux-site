@@ -1,8 +1,8 @@
 {
-  "name": "symbiux-clone",
+  "name": "symbiux-site",
   "version": "1.0.0",
   "private": true,
-  "description": "Self-hosted, offline-capable clone of symbiux.lovable.app (no runtime calls to lovable.app or Google Fonts).",
+  "description": "Symbiux website — static, zero-dependency single page.",
   "scripts": {
     "start": "node server.js"
   },

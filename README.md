@@ -1,68 +1,66 @@
-# Symbiux — self-hosted clone
+# Symbiux — website
 
-A standalone copy of **symbiux.lovable.app** that runs entirely from local files.
-Nothing is fetched from `lovable.app`, Google Fonts, or any CDN at runtime.
+Single-page marketing site for Symbiux (data & business operations solutions).
+Hand-written HTML, CSS and vanilla JavaScript: no framework, no build step, no CDN,
+no runtime calls to third-party services.
 
 ## Run locally
 
-Requires Node.js 16+ (no `npm install` needed — the server has zero dependencies).
+Requires Node.js 16+ (no `npm install` — the server has zero dependencies).
 
 ```bash
 node server.js            # http://localhost:8080
 PORT=3000 node server.js  # custom port
 ```
 
-Or serve the `public/` folder with any static host (nginx, Apache, Netlify, Vercel,
-GitHub Pages, S3, cPanel `public_html`, `npx serve public`, `python3 -m http.server -d public`).
-The site is a single page, so no rewrite rules are required.
-
-## GitHub Pages
-
-A project site lives under a sub-path (`https://<user>.github.io/<repo>/`), so build a copy with
-every asset path and the router base path adjusted:
-
-```bash
-python3 build-pages.py /<repo>/      # writes dist/ (adds .nojekyll and 404.html)
-python3 build-pages.py /             # for <user>.github.io repos or a custom domain
-```
-
-The built site is committed in two places, so Pages works with either branch selected:
-- repo root on `main` (`index.html`, `assets/`, `404.html`, `.nojekyll`, …)
-- the `gh-pages` branch
-
-After changing anything in `public/`, rebuild with `python3 build-pages.py /symbiux-site/` and copy
-`dist/` over the repo root (and/or the `gh-pages` branch).
+Or serve `public/` with any static host (Netlify, Vercel, GitHub Pages, nginx, cPanel,
+`npx serve public`, `python3 -m http.server -d public`).
 
 ## Layout
 
 ```
 public/
-  index.html              pre-rendered page (hydrates into the React app)
-  assets/index-*.js       app + framework bundles (TanStack Start / React)
-  assets/styles-*.css     Tailwind build
-  assets/fonts.css        local @font-face rules (Inter 400/500/600, Space Grotesk 400–700)
-  assets/fonts/*.woff2    font files (latin + latin-ext, from @fontsource, OFL licensed)
-  assets/hero-bg-*.jpg, logo.jpg, favicon.png, robots.txt
-server.js                 static server with caching headers + SPA fallback
+  index.html             all page content and sections
+  assets/css/site.css    design tokens, layout, components, animations, responsive rules
+  assets/js/site.js      services data, dashboard demo data, reveals, header, menu, form
+  assets/fonts/*.woff2   Instrument Serif (display) + Inter (text), OFL, self-hosted
+  logo.jpg, favicon.png, robots.txt
+server.js                static server with caching headers + fallback to index.html
+build-pages.py           copies public/ to dist/ for GitHub Pages (adds .nojekyll, 404.html)
 ```
 
-## Changes from the original export
+## Editing content
 
-- The Google Fonts `<link>` and two `preconnect` tags were replaced by `/assets/fonts.css`
-  in both `index.html` and the router `head()` config inside `assets/index-CFR8YE9c.js`
-  (so React hydration doesn't re-inject the Google link).
-- Two hover effects that were defined in the original build but never rendered were fixed
-  with a small CSS block appended to the end of `assets/styles-Dx2-Micj.css`
-  (marked `clone fixes`):
-  1. Glass cards (problem cards, case studies) with `hover:border-primary/40|50` — an unlayered
-     `.glass{border-color}` rule was overriding Tailwind's layered hover utilities.
-  2. Solution cards' 4px hover lift — Framer Motion leaves an inline `transform:none` after the
-     reveal animation, which cancelled the CSS `:hover` transform. The lift now uses the
-     independent `translate` property and is skipped under `prefers-reduced-motion`.
-- No other code was modified. The original export contained no references to
-  `lovable.app`, no server functions, no API calls and no analytics.
+- **Services** (cards, "Learn more" lists, form dropdown, footer list): `SERVICES` in `assets/js/site.js`.
+- **Dashboard preview numbers**: `DASH` in `assets/js/site.js` (illustrative demo data).
+- **Contact details**: `CONTACT` in `assets/js/site.js`, plus the `wa.me` / `mailto:` / `tel:` links in `index.html`.
+- **Social profiles**: the LinkedIn / Instagram entries in the footer "Connect" list are commented out
+  in `index.html` — add the real URLs and uncomment them.
+- Colours, fonts, radii and shadows are CSS variables at the top of `assets/css/site.css`.
 
-## Outbound links (user clicks only, never auto-loaded)
+## Contact form
 
-WhatsApp (`wa.me/919270286339`), `mailto:symbiuxofficial@gmail.com`, `tel:+919270286339`,
-and the case-study sites `makeuca.com` and `nutricfood.in`.
+The site is static, so the form has no backend: after validation it opens WhatsApp (new tab)
+or the visitor's email app with the enquiry pre-filled, depending on the "Send via" choice.
+It includes a honeypot field to drop simple bots.
+
+## GitHub Pages
+
+All asset paths are relative, so the same files work at a domain root or under `/<repo>/`.
+
+```bash
+python3 build-pages.py    # writes dist/
+```
+
+The built site is also committed at the repo root so Pages can serve it from the branch root.
+After changing anything in `public/`, rebuild and copy `dist/` over the repo root.
+
+## Features
+
+Sticky header that turns frosted on scroll and hides while scrolling down · scroll progress bar ·
+scroll-spy nav · animated mobile menu · line-by-line hero headline reveal · animated SVG hub
+illustration with floating chips · keyword marquee · staggered scroll reveals · animated CSS
+service illustrations with expandable details · interactive tabbed dashboard with count-up KPIs
+and animated bars · count-up stats · process timeline line-draw · FAQ accordion · CTA band with
+drifting glows · validated contact form · floating WhatsApp button · back-to-top ·
+`prefers-reduced-motion` support · skip link, keyboard-navigable tabs, ARIA states.

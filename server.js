@@ -1,4 +1,4 @@
-// Zero-dependency static server for the Symbiux clone.
+// Zero-dependency static server for the Symbiux site.
 // Usage: node server.js   (PORT env var optional, default 8080)
 const http = require("http");
 const fs = require("fs");
@@ -58,4 +58,4 @@ http
       send(res, path.join(ROOT, "index.html"));
     });
   })
-  .listen(PORT, () => console.log(`Symbiux clone running at http://localhost:${PORT}`));
+  .listen(PORT, () => console.log(`Symbiux site running at http://localhost:${PORT}`));
